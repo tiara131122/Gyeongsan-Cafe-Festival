@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>경산 카페 축제 | 별빛 아래 커피 한 잔</title>
+<style>
+:root{--navy:#172b4d;--blue:#31577b;--gold:#e4ad54;--cream:#faf7f1;--ink:#263448;--muted:#718096;--line:#e4e8ee;--pink:#f5e1dc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;line-height:1.7}
+button,a{font:inherit}.site-header{background:#172b4d;color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 4px 18px #101f3522}
+.header-inner{max-width:1120px;margin:auto;padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:.04em;white-space:nowrap}.brand span{color:#f3c879}
+.nav{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.nav button{border:0;background:transparent;color:#dce6f1;padding:9px 12px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.91rem}
+.nav button:hover,.nav button.active{background:#ffffff1b;color:#fff}
+.page{display:none}.page.active{display:block}
+.hero{min-height:510px;color:white;display:flex;align-items:end;background:linear-gradient(90deg,#10213be8,#10213b55),url('https://thumbnews.nateimg.co.kr/view610/news.nateimg.co.kr/orgImg/sd/2026/06/20/134148364.1.jpg') center 42%/cover}
+.hero-inner{max-width:1120px;width:100%;margin:auto;padding:75px 24px 64px}
+.kicker{font-size:.8rem;letter-spacing:.18em;font-weight:900;color:#f4c878}
+h1{font-size:clamp(2.5rem,7vw,5rem);line-height:1.13;margin:14px 0 18px;letter-spacing:-.045em}
+.hero p{max-width:630px;color:#e7edf5;font-size:1.08rem;margin:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{border:0;border-radius:999px;padding:12px 20px;background:var(--gold);color:#172b4d;font-weight:850;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.secondary{background:#ffffff1c;color:#fff;border:1px solid #ffffff77}
+.wrap{max-width:1080px;margin:auto;padding:0 22px}
+.section{padding:62px 0}.section.alt{background:#f0f3f6}
+.section-head{margin-bottom:24px}.eyebrow{color:#b77b25;font-size:.78rem;font-weight:900;letter-spacing:.15em}
+h2{color:var(--navy);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:7px 0 10px;letter-spacing:-.035em}
+.lead{color:var(--muted);max-width:720px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 9px 25px #1b35500b}
+.card img{width:100%;height:205px;object-fit:cover;display:block}
+.card-body{padding:19px}.card h3{margin:4px 0 7px;color:var(--navy);font-size:1.15rem}.card p{margin:0;color:var(--muted);font-size:.94rem}
+.pill{display:inline-block;border-radius:999px;background:#f8eddb;color:#93621e;padding:4px 10px;font-size:.76rem;font-weight:850}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.photo-large{width:100%;height:370px;object-fit:cover;border-radius:22px;box-shadow:0 14px 30px #1b35501c}
+.fact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.fact{padding:15px;background:white;border:1px solid var(--line);border-radius:14px}
+.fact small{display:block;color:var(--muted);font-weight:750}.fact strong{display:block;color:var(--navy);font-size:1.04rem;margin-top:4px}
+.timeline{display:grid;gap:13px;margin-top:22px}
+.time-row{display:grid;grid-template-columns:135px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px}
+.time{font-weight:900;color:#a66d1c}.time-row h3{margin:0;color:var(--navy);font-size:1.04rem}.time-row p{margin:4px 0 0;color:var(--muted);font-size:.93rem}
+.callout{padding:18px 20px;background:#fff7e9;border-left:4px solid var(--gold);border-radius:12px;margin-top:22px}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.menu-item{background:#fff;border:1px solid var(--line);padding:18px;border-radius:16px}
+.menu-item .emoji{font-size:1.8rem}.menu-item h3{margin:5px 0;color:var(--navy)}.price{font-weight:900;color:#a66d1c}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.filters input,.filters select{border:1px solid var(--line);background:white;border-radius:11px;padding:11px 13px;font:inherit}
+.filters input{flex:1;min-width:190px}
+.cafe-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cafe{background:white;border:1px solid var(--line);padding:17px;border-radius:14px}.cafe h3{margin:0 0 5px;color:var(--navy)}.cafe p{margin:0;color:var(--muted);font-size:.9rem}
+.faq details{background:#fff;border:1px solid var(--line);padding:16px 18px;border-radius:13px;margin:10px 0}.faq summary{font-weight:850;color:var(--navy);cursor:pointer}.faq details p{color:var(--muted);margin:9px 0 0}
+.source-list{padding-left:20px;color:var(--muted);font-size:.9rem}.source-list a{color:#31577b}
+.notice{font-size:.9rem;color:#657286;background:#eef2f6;padding:15px 17px;border-radius:12px;margin-top:20px}
+footer{background:#132440;color:#d3dce8;padding:30px 20px;text-align:center;font-size:.88rem}
+footer strong{color:#f1c575}
+@media(max-width:760px){.header-inner{align-items:flex-start;flex-direction:column}.nav{justify-content:flex-start}.hero{min-height:470px}.cards,.menu-grid{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.photo-large{height:270px}}
+@media(max-width:520px){.cards,.menu-grid,.cafe-list{grid-template-columns:1fr}.time-row{grid-template-columns:1fr;gap:4px}.hero-inner{padding:60px 22px}.section{padding:45px 0}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="header-inner">
+  <div class="brand">GYEONGSAN <span>✦</span> CAFE FESTIVAL</div>
+  <nav class="nav" aria-label="주요 페이지">
+   <button class="active" data-page="home">홈</button>
+   <button data-page="story">축제 소개</button>
+   <button data-page="program">프로그램</button>
+   <button data-page="taste">먹거리</button>
+   <button data-page="tour">카페 투어</button>
+   <button data-page="info">이용 안내</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+<section class="page active" id="home">
+ <div class="hero">
+  <div class="hero-inner">
+   <div class="kicker">MY UNIVERSE GYEONGSAN · 2026</div>
+   <h1>별빛 아래,<br>커피 한 잔의 여유</h1>
+   <p>경산의 카페 문화와 지역 특산물 신비복숭아가 만나는 여름 축제. 남천 강변의 야간 분위기와 음악, 특별한 디저트를 소개합니다.</p>
+   <div class="hero-actions">
+    <button class="btn" data-go="story">축제 자세히 보기</button>
+    <button class="btn secondary" data-go="program">프로그램 살펴보기</button>
+   </div>
+  </div>
+ </div>
+ <section class="section">
+  <div class="wrap">
+   <div class="section-head"><div class="eyebrow">FESTIVAL HIGHLIGHTS</div><h2>경산 카페 축제의 세 가지 매력</h2><p class="lead">커피만 마시는 행사가 아니라, 지역의 맛과 문화, 사람을 함께 만나는 축제입니다.</p></div>
+   <div class="cards">
+    <article class="card"><img src="https://thumbnews.nateimg.co.kr/view610/news.nateimg.co.kr/orgImg/sd/2026/06/20/134148364.1.jpg" alt="2026 경산 카페 축제 커피 트럭"><div class="card-body"><span class="pill">LOCAL CAFE</span><h3>지역 카페의 만남</h3><p>경산 지역 카페들이 참여해 각자의 커피와 디저트를 선보이고, 카페를 지역 문화 공간으로 연결합니다.</p></div></article>
+    <article class="card"><img src="https://d2k5miyk6y5zf0.cloudfront.net/article/AKR/20250620/AKR20250620154552429_01_i.jpg" alt="경산 카페 축제 복숭아 디저트"><div class="card-body"><span class="pill">SHINBI PEACH</span><h3>신비복숭아 디저트</h3><p>경산의 특산물인 신비복숭아를 음료와 디저트로 즐기며 지역 농산물의 매력을 알아봅니다.</p></div></article>
+    <article class="card"><img src="https://tong.visitkorea.or.kr/cms/resource/10/4064110_image2_1.jpg" alt="경산 카페 축제 복숭아 판매 부스"><div class="card-body"><span class="pill">FESTIVAL MARKET</span><h3>체험과 즐길 거리</h3><p>스탬프 투어, 공연, 카페별 행사 등을 통해 축제장과 경산 시내 카페를 함께 둘러볼 수 있습니다.</p></div></article>
+   </div>
+  </div>
+ </section>
+ <section class="section alt"><div class="wrap split">
+  <div><div class="eyebrow">AT A GLANCE</div><h2>2026 축제 한눈에 보기</h2><p class="lead">아래 내용은 2026년 행사 안내 자료를 바탕으로 정리했습니다. 현재는 종료된 행사 기록 페이지입니다.</p>
+   <div class="fact-grid">
+    <div class="fact"><small>축제 기간</small><strong>6월 27일–7월 1일</strong></div>
+    <div class="fact"><small>메인 행사</small><strong>6월 27일–28일</strong></div>
+    <div class="fact"><small>장소</small><strong>경산 남천 강변 둔치</strong></div>
+    <div class="fact"><small>운영 기관</small><strong>경산문화관광재단</strong></div>
+   </div>
+  </div>
+  <img class="photo-large" src="https://www.kukinews.com/data/kuk/image/2026/06/08/kuk20260608000022.950x.0.jpg" alt="2026 경산 카페 축제 포스터">
+ </div></section>
+</section>
+
+<section class="page" id="story">
+ <section class="section"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">ABOUT THE FESTIVAL</div><h2>경산 카페 축제는 어떤 축제일까요?</h2><p class="lead">‘My Universe Gyeongsan’이라는 주제 아래, 일상 속 카페에서 느끼는 작은 휴식과 지역의 매력을 하나로 연결한 야간 문화 축제입니다.</p></div>
+  <div class="split">
+   <img class="photo-large" src="https://thumbnews.nateimg.co.kr/view610/news.nateimg.co.kr/orgImg/sd/2026/06/20/134148364.1.jpg" alt="경산 카페 축제 현장 커피 부스">
+   <div><h2>커피 문화와 지역 특산물의 만남</h2><p>경산에는 다양한 카페가 자리하고 있습니다. 이 축제는 지역 카페의 개성과 경산에서 생산되는 신비복숭아를 함께 알리기 위해 기획되었습니다.</p><p>방문객은 남천 강변 행사장에서 야간 카페 분위기와 공연을 즐기고, 참여 카페를 방문하며 각 카페가 준비한 메뉴와 행사를 경험할 수 있습니다.</p><div class="callout">핵심은 지역의 카페·농산물·문화 프로그램을 연결해 경산의 새로운 매력을 소개한다는 점입니다.</div></div>
+  </div>
+ </div></section>
+ <section class="section alt"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">WHY IT MATTERS</div><h2>지역에 어떤 도움이 될까요?</h2></div>
+  <div class="cards">
+   <article class="card"><div class="card-body"><div class="eyebrow">01 · 지역 상권</div><h3>지역 카페 홍보</h3><p>축제를 통해 평소 잘 몰랐던 경산의 카페를 알게 되고, 방문객이 여러 가게를 찾아가면서 지역 상권에 관심을 갖게 됩니다.</p></div></article>
+   <article class="card"><div class="card-body"><div class="eyebrow">02 · 지역 농산물</div><h3>신비복숭아 알리기</h3><p>지역에서 생산된 농산물을 음료와 디저트로 소개해 농산물의 활용 가능성과 지역 특산물의 인지도를 높입니다.</p></div></article>
+   <article class="card"><div class="card-body"><div class="eyebrow">03 · 문화 교류</div><h3>시민이 함께하는 문화</h3><p>음악 공연과 미술대회, 바리스타 행사 등 여러 세대가 함께 즐길 수 있는 프로그램을 마련합니다.</p></div></article>
+  </div>
+ </div></section>
+</section>
+
+<section class="page" id="program">
+ <section class="section"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">PROGRAMS</div><h2>축제에서 무엇을 즐길 수 있나요?</h2><p class="lead">공식 행사 안내에 소개된 주요 프로그램을 주제별로 정리했습니다.</p></div>
+  <div class="cards">
+   <article class="card"><img src="https://thumbnews.nateimg.co.kr/view610/news.nateimg.co.kr/orgImg/sd/2026/06/20/134148364.1.jpg" alt="카페 축제 커피 트럭"><div class="card-body"><span class="pill">메인 프로그램</span><h3>별빛 야간 카페 라운지</h3><p>남천 강변에 마련된 야간 카페 공간에서 커피와 함께 축제의 밤 분위기를 즐기는 프로그램입니다. 그랜드 오픈 점등식도 주요 행사로 소개됐습니다.</p></div></article>
+   <article class="card"><img src="https://d2k5miyk6y5zf0.cloudfront.net/article/AKR/20250620/AKR20250620154552429_01_i.jpg" alt="복숭아 디저트"><div class="card-body"><span class="pill">먹거리·체험</span><h3>신비복숭아 메뉴</h3><p>경산의 신비복숭아를 활용한 음료와 디저트를 선보입니다. 축제에서 지역의 맛을 새로운 방식으로 경험할 수 있습니다.</p></div></article>
+   <article class="card"><img src="https://tong.visitkorea.or.kr/cms/resource/10/4064110_image2_1.jpg" alt="축제 과일 부스"><div class="card-body"><span class="pill">참여 프로그램</span><h3>스탬프 투어</h3><p>메인 행사장과 참여 카페를 연결하는 프로그램입니다. 여러 장소를 둘러보며 지역 카페를 발견하는 재미가 있습니다.</p></div></article>
+  </div>
+  <div class="timeline">
+   <div class="time-row"><div class="time">6월 27–28일</div><div><h3>남천 강변 메인 행사</h3><p>별빛 야간 카페 라운지, 그랜드 오픈 점등식, 라이브 음악 등 주요 행사가 진행되는 일정으로 안내됐습니다.</p></div></div>
+   <div class="time-row"><div class="time">축제 기간</div><div><h3>문화·예술 프로그램</h3><p>낭만 레트로 LP 음악 다방, 별빛 라이브 뮤직 공연(어쿠스틱 버스킹), 어린이 미술대회, 바리스타 대회 등이 소개됐습니다.</p></div></div>
+   <div class="time-row"><div class="time">6월 27일–7월 1일</div><div><h3>참여 카페 행사</h3><p>경산 시내 지정 카페 20개소에서 할인, 스탬프 투어, 신비복숭아 음료·디저트 판매 등 연계 행사가 운영됐습니다.</p></div></div>
+  </div>
+ </div></section>
+ <section class="section alt"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">CULTURE</div><h2>공연과 체험도 다양해요</h2></div>
+  <div class="menu-grid">
+   <div class="menu-item"><div class="emoji">🎵</div><h3>낭만 레트로 LP다방</h3><p>사연을 접수하고 신청곡을 들으며 옛 음악 다방의 분위기를 느끼는 프로그램입니다.</p></div>
+   <div class="menu-item"><div class="emoji">🎸</div><h3>별빛 라이브 뮤직</h3><p>어쿠스틱 버스킹 등 라이브 음악을 통해 강변의 저녁을 즐길 수 있도록 마련됐습니다.</p></div>
+   <div class="menu-item"><div class="emoji">🎨</div><h3>어린이 미술대회</h3><p>어린이들이 그림으로 축제와 지역의 모습을 표현하는 문화예술 프로그램입니다.</p></div>
+   <div class="menu-item"><div class="emoji">☕</div><h3>바리스타 대회</h3><p>커피를 만드는 기술과 바리스타의 전문성을 만날 수 있는 행사입니다.</p></div>
+   <div class="menu-item"><div class="emoji">❓</div><h3>경산 우주 카페 OX 퀴즈</h3><p>축제 주제와 관련된 문제에 참여하는 방문객 이벤트입니다.</p></div>
+   <div class="menu-item"><div class="emoji">🍑</div><h3>신비복숭아 이벤트</h3><p>신비복숭아 판매와 관련된 참여형 이벤트가 안내됐습니다.</p></div>
+  </div>
+ </div></section>
+</section>
+
+<section class="page" id="taste">
+ <section class="section"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">LOCAL FLAVOUR</div><h2>경산의 특별한 맛, 신비복숭아</h2><p class="lead">경산의 지역 특산물인 신비복숭아는 축제의 대표적인 먹거리 주제입니다.</p></div>
+  <div class="split"><img class="photo-large" src="https://d2k5miyk6y5zf0.cloudfront.net/article/AKR/20250620/AKR20250620154552429_01_i.jpg" alt="복숭아를 활용한 축제 디저트"><div><h2>복숭아가 음료와 디저트로</h2><p>축제는 신비복숭아를 활용한 음료와 디저트를 개발하고 소개하는 데 초점을 맞췄습니다. 지역에서 나는 농산물을 카페 메뉴로 재해석하면 방문객은 새로운 맛을 경험하고, 지역 농산물은 더 많은 사람에게 알려질 수 있습니다.</p><p>아래는 한국관광공사 축제 안내에 소개된 메뉴 예시입니다. 실제 판매 여부와 가격은 행사 당시 안내를 기준으로 합니다.</p></div></div>
+  <div class="menu-grid" style="margin-top:25px">
+   <div class="menu-item"><div class="emoji">🍑</div><h3>신비한 에이드</h3><p>복숭아의 산뜻한 맛을 담은 음료</p><div class="price">5,000원</div></div>
+   <div class="menu-item"><div class="emoji">🍡</div><h3>신비 모찌모찌</h3><p>쫀득한 식감의 복숭아 디저트</p><div class="price">3,000원</div></div>
+   <div class="menu-item"><div class="emoji">🥛</div><h3>신비복숭아 라떼</h3><p>복숭아 풍미를 더한 라떼</p><div class="price">5,500원</div></div>
+   <div class="menu-item"><div class="emoji">🍦</div><h3>피치 퓨레 아이스크림</h3><p>복숭아 퓨레를 활용한 디저트</p><div class="price">4,500원</div></div>
+   <div class="menu-item"><div class="emoji">🧋</div><h3>신비 펄 에이드</h3><p>펄을 더한 복숭아 에이드</p><div class="price">5,000원</div></div>
+   <div class="menu-item"><div class="emoji">🥧</div><h3>신비복숭아 파이</h3><p>복숭아를 활용한 베이커리</p><div class="price">5,500원</div></div>
+  </div>
+  <div class="notice">※ 메뉴와 가격은 한국관광공사 축제 안내에 실린 예시이며, 모든 메뉴가 모든 카페에서 판매된다는 뜻은 아닙니다.</div>
+ </div></section>
+</section>
+
+<section class="page" id="tour">
+ <section class="section"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">CAFE TOUR</div><h2>축제장을 넘어, 경산 카페를 만나다</h2><p class="lead">참여 카페 행사는 메인 행사장과 경산 시내 카페를 연결해 방문객이 지역 곳곳을 둘러보도록 기획됐습니다.</p></div>
+  <div class="split"><img class="photo-large" src="https://tong.visitkorea.or.kr/cms/resource/10/4064110_image2_1.jpg" alt="경산 카페 축제 복숭아 테마 부스"><div><h2>스탬프 투어란?</h2><p>스탬프 투어는 정해진 장소를 방문해 스탬프를 모으는 방식의 참여 프로그램입니다. 이번 축제에서는 남천 강변의 메인 행사장과 참여 카페를 이어 주는 역할을 했습니다.</p><p>카페를 방문하는 과정에서 평소에는 지나쳤던 동네 가게를 새롭게 발견하고, 각 카페의 개성 있는 메뉴와 공간을 경험할 수 있습니다.</p><div class="callout">보고서에는 참여 카페 행사가 7월 1일까지 이어지는 것으로 정리되어 있습니다.</div></div></div>
+  <h2 style="margin-top:42px">참여 카페에서 기대할 수 있는 것</h2>
+  <div class="cards">
+   <article class="card"><div class="card-body"><div class="eyebrow">01</div><h3>카페별 특별 메뉴</h3><p>신비복숭아를 활용한 음료와 디저트 등 카페별 메뉴를 소개합니다.</p></div></article>
+   <article class="card"><div class="card-body"><div class="eyebrow">02</div><h3>커피·디저트 할인</h3><p>행사 안내에는 참여 카페의 커피와 디저트 할인 프로그램이 소개됐습니다.</p></div></article>
+   <article class="card"><div class="card-body"><div class="eyebrow">03</div><h3>공연과 지역 탐방</h3><p>일부 참여 카페에서는 순회 공연 등 연계 행사가 진행되는 것으로 안내됐습니다.</p></div></article>
+  </div>
+ </div></section>
+</section>
+
+<section class="page" id="info">
+ <section class="section"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">VISITOR INFORMATION</div><h2>축제 기본 정보</h2><p class="lead">아래 정보는 2026년 행사 기록을 정리한 것으로, 현재 진행 중인 행사가 아닙니다.</p></div>
+  <div class="fact-grid">
+   <div class="fact"><small>행사명</small><strong>2026 경산 카페 축제</strong></div>
+   <div class="fact"><small>행사 기간</small><strong>2026년 6월 27일–7월 1일</strong></div>
+   <div class="fact"><small>메인 행사장</small><strong>경산 남천 강변 둔치</strong></div>
+   <div class="fact"><small>주소</small><strong>경북 경산시 강변서로 190 (옥산동)</strong></div>
+   <div class="fact"><small>주최·주관</small><strong>경산문화관광재단</strong></div>
+   <div class="fact"><small>문의</small><strong>053-819-0332</strong></div>
+   <div class="fact"><small>관람료</small><strong>무료 (일부 먹거리·상품 유료)</strong></div>
+   <div class="fact"><small>공연 시간 안내</small><strong>16:00–22:00</strong></div>
+  </div>
+  <div class="callout"><strong>방문 전 확인:</strong> 이 웹앱은 2026년 축제 탐구·소개용으로 제작한 기록 페이지입니다. 다음 회차 일정이나 운영 내용은 확정 정보가 아니므로 경산문화관광재단 공식 홈페이지에서 확인해야 합니다.</div>
+  <h2 style="margin-top:42px">자주 묻는 질문</h2>
+  <div class="faq">
+   <details><summary>축제는 어디에서 열렸나요?</summary><p>메인 행사는 경산 남천 강변 둔치에서 진행된 것으로 안내됐습니다.</p></details>
+   <details><summary>축제는 며칠 동안 진행됐나요?</summary><p>2026년 6월 27일부터 7월 1일까지이며, 남천 강변 메인 행사는 6월 27일부터 28일까지였습니다.</p></details>
+   <details><summary>입장료가 있었나요?</summary><p>축제 안내에는 무료로 표시되어 있으며, 일부 식음료와 상품 구매는 유료였습니다.</p></details>
+   <details><summary>어떤 먹거리가 소개됐나요?</summary><p>신비한 에이드, 신비 모찌모찌, 신비복숭아 라떼, 피치 퓨레 아이스크림, 신비 펄 에이드, 신비복숭아 파이 등이 안내됐습니다.</p></details>
+   <details><summary>행사 정보는 어디서 확인할 수 있나요?</summary><p>경산문화관광재단과 한국관광공사의 축제 안내 페이지를 참고할 수 있습니다.</p></details>
+  </div>
+  <h2 style="margin-top:42px">참고한 자료</h2>
+  <ul class="source-list">
+   <li>탐구 활동지 및 탐구 결과 보고서 (사용자가 제공한 PDF)</li>
+   <li><a href="https://gsctf.or.kr/user/festival/festival/view?boardIdx=370" target="_blank" rel="noopener">경산문화관광재단 – 2026 경산 카페 축제</a></li>
+   <li><a href="https://m.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=3f27a115-2692-4e44-9460-0eebba1edc88" target="_blank" rel="noopener">한국관광공사 – 대한민국 구석구석 축제 안내</a></li>
+   <li><a href="https://www.kukinews.com/article/view/kuk202606080015" target="_blank" rel="noopener">쿠키뉴스 – 2026 경산 카페 축제 소개</a></li>
+  </ul>
+  <p class="notice">사진은 축제 관련 공개 보도·관광 안내 페이지의 이미지입니다. 일부 사진은 축제 현장 및 관련 홍보 자료이며, 각 사진의 장면이 모든 프로그램의 실제 운영 모습을 의미하지는 않습니다.</p>
+ </div></section>
+</section>
+</main>
+<footer><strong>경산 카페 축제 안내</strong><br>우리 지역의 명소와 사람 · 지역 안내 웹앱 탐구 프로젝트<br>2026년 행사 자료를 바탕으로 제작한 소개 페이지</footer>
+
+<script>
+const pageButtons=[...document.querySelectorAll('[data-page]')];
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ pageButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+pageButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.go)));
+</script>
+</body>
+</html>
